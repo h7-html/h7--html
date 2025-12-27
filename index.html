@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile App</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+  --bg:#0b1220;
+  --bg2:#020617;
+  --glass:rgba(255,255,255,0.09);
+  --glass-strong:rgba(148,163,184,0.35);
+  --blur:blur(18px);
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --accent:#3b82f6;
+  --accent-soft:rgba(59,130,246,0.18);
+  --radius:20px;
+  --transition:.3s ease;
+  --border:1px solid rgba(148,163,184,0.35);
+}
+
+[data-theme="light"]{
+  --bg:#e5e7eb;
+  --bg2:#f9fafb;
+  --glass:rgba(255,255,255,0.9);
+  --glass-strong:rgba(148,163,184,0.25);
+  --text:#020617;
+  --muted:#4b5563;
+  --accent:#2563eb;
+  --accent-soft:rgba(37,99,235,0.10);
+  --border:1px solid rgba(148,163,184,0.5);
+}
+
+*{box-sizing:border-box;font-family:Inter,system-ui;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,var(--bg2),var(--bg));
+  color:var(--text);
+  padding:20px;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:100%;
+  max-width:520px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.glass{
+  background:var(--glass);
+  border-radius:var(--radius);
+  padding:18px 18px 16px;
+  backdrop-filter:var(--blur);
+  border:var(--border);
+  box-shadow:0 18px 40px rgba(15,23,42,.45);
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.section-title{
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+
+.badge{
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+
+.controls{
+  display:flex;
+  gap:8px;
+}
+
+.icon-btn{
+  border-radius:999px;
+  border:var(--border);
+  background:rgba(15,23,42,0.35);
+  color:var(--text);
+  padding:6px 10px;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.icon-btn i{font-size:13px}
+.icon-btn:hover{background:rgba(15,23,42,0.7);transform:translateY(-1px)}
+[data-theme="light"] .icon-btn{background:rgba(255,255,255,0.8)}
+[data-theme="light"] .icon-btn:hover{background:white}
+
+/* PROFILE */
+.profile{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.avatar-wrap{
+  position:relative;
+}
+
+.profile img{
+  width:96px;
+  height:96px;
+  border-radius:26px;
+  object-fit:cover;
+  border:2px solid rgba(148,163,184,0.8);
+}
+
+.status-dot{
+  position:absolute;
+  bottom:4px;
+  right:4px;
+  width:14px;
+  height:14px;
+  border-radius:999px;
+  background:#22c55e;
+  border:2px solid var(--bg);
+}
+
+.profile-main{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.profile-name{
+  font-size:20px;
+  font-weight:700;
+}
+
+.profile-title{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.profile-bio{
+  margin-top:4px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* SOCIAL */
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.social-card{
+  border-radius:15px;
+  border:var(--border);
+  background:rgba(15,23,42,0.55);
+  padding:10px 11px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  cursor:pointer;
+  transition:var(--transition);
+  font-size:13px;
+}
+[data-theme="light"] .social-card{background:rgba(255,255,255,0.9)}
+.social-card:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(15,23,42,0.45)}
+.social-icon{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#020617;
+  font-size:14px;
+  background:white;
+}
+.social-text{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.social-username{font-weight:600}
+.social-platform{font-size:11px;color:var(--muted)}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.skill-card{
+  border-radius:16px;
+  background:rgba(15,23,42,0.6);
+  border:var(--border);
+  padding:10px 11px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+[data-theme="light"] .skill-card{background:rgba(255,255,255,0.9)}
+.skill-name{
+  font-size:13px;
+  font-weight:600;
+}
+.skill-stars{
+  font-size:13px;
+  color:#facc15;
+}
+
+/* PORTFOLIO */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.project{
+  background:rgba(15,23,42,0.7);
+  border-radius:18px;
+  border:var(--border);
+  overflow:hidden;
+  cursor:pointer;
+  transition:var(--transition);
+}
+[data-theme="light"] .project{background:rgba(255,255,255,0.9)}
+.project:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 12px 26px rgba(15,23,42,0.45)}
+.project img{
+  width:100%;
+  height:110px;
+  object-fit:cover;
+}
+.project-title{
+  padding:8px 9px 9px;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* small screens */
+@media (max-width:480px){
+  .social-grid,.skills-grid,.portfolio-grid{grid-template-columns:1fr}
+  .profile{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER CONTROL -->
+  <div class="glass">
+    <div class="header">
+      <div class="section-title" id="appTitle">ملف شخصي</div>
+      <div class="controls">
+        <button class="icon-btn" id="themeBtn">
+          <i class="fas fa-moon"></i><span id="themeLabel">داكن</span>
+        </button>
+        <button class="icon-btn" id="langBtn">
+          <i class="fas fa-language"></i><span id="langLabel">AR</span>
+        </button>
+      </div>
+    </div>
+    <div class="badge" id="subtitle">البيانات من Google Sheets مباشرة</div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="glass" id="profileCard"></div>
+
+  <!-- SOCIAL -->
+  <div class="glass">
+    <div class="header">
+      <div class="section-title" id="socialTitle">مواقع التواصل</div>
+    </div>
+    <div class="social-grid" id="socialGrid"></div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="glass">
+    <div class="header">
+      <div class="section-title" id="skillsTitle">المهارات</div>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="glass">
+    <div class="header">
+      <div class="section-title" id="portfolioTitle">الأعمال</div>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </div>
+
+</div>
+
+<script>/* روابط CSV */
+const PROFILE_URL   = "https://docs.google.com/spreadsheets/d/18ihhePLo6bCQ5WJYfNt6Olj6-u6YjLkBrVryCoDyI1Y/export?format=csv&gid=0";
+const SOCIAL_URL    = "https://docs.google.com/spreadsheets/d/18ihhePLo6bCQ5WJYfNt6Olj6-u6YjLkBrVryCoDyI1Y/export?format=csv&gid=1115684075";
+const SKILLS_URL    = "https://docs.google.com/spreadsheets/d/18ihhePLo6bCQ5WJYfNt6Olj6-u6YjLkBrVryCoDyI1Y/export?format=csv&gid=1388390928";
+const PORTFOLIO_URL = "https://docs.google.com/spreadsheets/d/18ihhePLo6bCQ5WJYfNt6Olj6-u6YjLkBrVryCoDyI1Y/export?format=csv&gid=679704760";
+
+/* أيقونات المنصات */
+const socialIcons = {
+  instagram:{icon:"fab fa-instagram",color:"#E1306C",ar:"إنستغرام",en:"Instagram"},
+  x:{icon:"fab fa-x-twitter",color:"#000",ar:"إكس",en:"X"},
+  twitter:{icon:"fab fa-x-twitter",color:"#1DA1F2",ar:"تويتر",en:"Twitter"},
+  snapchat:{icon:"fab fa-snapchat",color:"#FFFC00",ar:"سناب شات",en:"Snapchat"},
+  youtube:{icon:"fab fa-youtube",color:"#FF0000",ar:"يوتيوب",en:"YouTube"},
+  tiktok:{icon:"fab fa-tiktok",color:"#000",ar:"تيك توك",en:"TikTok"},
+  whatsapp:{icon:"fab fa-whatsapp",color:"#25D366",ar:"واتساب",en:"WhatsApp"},
+  github:{icon:"fab fa-github",color:"#000",ar:"جيتهاب",en:"GitHub"},
+  linkedin:{icon:"fab fa-linkedin",color:"#0A66C2",ar:"لينكدإن",en:"LinkedIn"},
+  default:{icon:"fas fa-globe",color:"#3b82f6",ar:"رابط",en:"Website"}
+};
+
+/* قراءة CSV كسطور */
+function parseCSV(text){
+  return text.trim().split("\n").map(r => r.split(","));
+}
+
+/* تحويل رقم إلى نجوم */
+function toStars(v){
+  let n = parseFloat(v);
+  if(isNaN(n)) return "☆☆☆☆☆";
+  if(n > 5) n = Math.round(n/20);
+  if(n < 1) n = 1;
+  if(n > 5) n = 5;
+  return "★".repeat(n) + "☆".repeat(5-n);
+}
+
+/* اللغة */
+let lang = "ar";
+const txt = {
+  ar:{app:"ملف شخصي",sub:"البيانات من Google Sheets مباشرة",social:"مواقع التواصل",skills:"المهارات",port:"الأعمال",dark:"داكن",light:"فاتح"},
+  en:{app:"Profile",sub:"Data from Google Sheets",social:"Social Media",skills:"Skills",port:"Portfolio",dark:"Dark",light:"Light"}
+};
+
+function applyLang(){
+  document.getElementById("appTitle").textContent = txt[lang].app;
+  document.getElementById("subtitle").textContent = txt[lang].sub;
+  document.getElementById("socialTitle").textContent = txt[lang].social;
+  document.getElementById("skillsTitle").textContent = txt[lang].skills;
+  document.getElementById("portfolioTitle").textContent = txt[lang].port;
+  document.getElementById("langLabel").textContent = lang === "ar" ? "AR" : "عربي";
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = lang;
+}
+
+function toggleLang(){
+  lang = lang === "ar" ? "en" : "ar";
+  applyLang();
+  renderSocial();
+}
+
+/* الثيم */
+let theme = "dark";
+function applyTheme(){
+  if(theme === "light"){
+    document.body.setAttribute("data-theme","light");
+    document.getElementById("themeLabel").textContent = txt[lang].light;
+  } else {
+    document.body.removeAttribute("data-theme");
+    document.getElementById("themeLabel").textContent = txt[lang].dark;
+  }
+}
+function toggleTheme(){
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme();
+}
+
+/* SOCIAL */
+let socialRows = [];
+function renderSocial(){
+  const box = document.getElementById("socialGrid");
+  box.innerHTML = "";
+  socialRows.forEach(r=>{
+    const platform = (r[0]||"").toLowerCase();
+    const username = r[1]||"";
+    const url = r[2]||"#";
+    if(!username) return;
+    const info = socialIcons[platform] || socialIcons.default;
+    const label = lang === "ar" ? info.ar : info.en;
+
+    box.innerHTML += `
+      <div class="social-card" onclick="window.open('${url}','_blank')">
+        <div class="social-icon" style="background:${info.color}">
+          <i class="${info.icon}"></i>
+        </div>
+        <div class="social-text">
+          <div class="social-username">${username}</div>
+          <div class="social-platform">${label}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+/* تحميل البيانات */
+async function loadData(){
+
+  /* PROFILE — قراءة عمودية */
+  try{
+    const t = await fetch(PROFILE_URL).then(r=>r.text());
+    const rows = parseCSV(t);
+
+    const avatar = rows[1]?.[1] || "";
+    const name   = rows[2]?.[1] || "";
+    const title  = rows[3]?.[1] || "";
+    const bio    = rows[6]?.[1] || "";
+
+    document.getElementById("profileCard").innerHTML = `
+      <div class="profile">
+        <div class="avatar-wrap">
+          <img src="${avatar}">
+          <div class="status-dot"></div>
+        </div>
+        <div class="profile-main">
+          <div class="profile-name">${name}</div>
+          <div class="profile-title">${title}</div>
+          <div class="profile-bio">${bio}</div>
+        </div>
+      </div>
+    `;
+  }catch(e){console.log(e)}
+
+  /* SOCIAL */
+  try{
+    const t = await fetch(SOCIAL_URL).then(r=>r.text());
+    socialRows = parseCSV(t).slice(1);
+    renderSocial();
+  }catch(e){console.log(e)}
+
+  /* SKILLS */
+  try{
+    const t = await fetch(SKILLS_URL).then(r=>r.text());
+    const rows = parseCSV(t).slice(1);
+    const box = document.getElementById("skillsGrid");
+    box.innerHTML = "";
+    rows.forEach(r=>{
+      const name = r[0]||"";
+      const lvl  = r[1]||"";
+      if(!name) return;
+      box.innerHTML += `
+        <div class="skill-card">
+          <div class="skill-name">${name}</div>
+          <div class="skill-stars">${toStars(lvl)}</div>
+        </div>
+      `;
+    });
+  }catch(e){console.log(e)}
+
+  /* PORTFOLIO */
+  try{
+    const t = await fetch(PORTFOLIO_URL).then(r=>r.text());
+    const rows = parseCSV(t).slice(1);
+    const box = document.getElementById("portfolioGrid");
+    box.innerHTML = "";
+    rows.forEach(r=>{
+      const title = r[0]||"";
+      const img   = r[1]||"";
+      const link  = r[2]||"#";
+      if(!title) return;
+      box.innerHTML += `
+        <div class="project" onclick="window.open('${link}','_blank')">
+          <img src="${img}">
+          <div class="project-title">${title}</div>
+        </div>
+      `;
+    });
+  }catch(e){console.log(e)}
+}
+
+/* تشغيل */
+document.getElementById("langBtn").onclick = toggleLang;
+document.getElementById("themeBtn").onclick = toggleTheme;
+
+applyLang();
+applyTheme();
+loadData();
+</script>
+
+</body>
+</html>
